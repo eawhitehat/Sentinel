@@ -6,6 +6,9 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"sentinel/pkg/crawl"
+	"sentinel/pkg/fuzz"
 )
 
 type ScanResult struct {
@@ -82,7 +85,7 @@ func RunScan(targets []string, concurrency int, fullScan bool) []ScanResult {
 				mu.Unlock()
 			}
 
-			// 2. Common Vulnerabilities (Basic Checks)
+			// 2. Common Vulnerabilities & Fuzzing
 			if fullScan {
 				// Check for sensitive files
 				commonFiles := []string{"/.git/HEAD", "/.env", "/robots.txt", "/admin"}
@@ -99,6 +102,40 @@ func RunScan(targets []string, concurrency int, fullScan bool) []ScanResult {
 						})
 						mu.Unlock()
 						r.Body.Close()
+					}
+				}
+
+				// 3. Crawler & Fuzzer (Intelligent Scan)
+				fmt.Printf("[Crawler] Starting crawl on %s\n", url)
+				crawledURLs, err := crawl.Crawl(url)
+				if err == nil {
+					fmt.Printf("[Crawler] Found %d interesting URLs on %s\n", len(crawledURLs), url)
+					for _, crawledURL := range crawledURLs {
+						// SQLi Check
+						isSQLi, details := fuzz.CheckSQLi(crawledURL)
+						if isSQLi {
+							mu.Lock()
+							results = append(results, ScanResult{
+								URL:         crawledURL,
+								Type:        "SQL Injection",
+								Severity:    "Critical",
+								Description: details,
+							})
+							mu.Unlock()
+						}
+
+						// XSS Check
+						isXSS, details := fuzz.CheckXSS(crawledURL)
+						if isXSS {
+							mu.Lock()
+							results = append(results, ScanResult{
+								URL:         crawledURL,
+								Type:        "Reflected XSS",
+								Severity:    "High",
+								Description: details,
+							})
+							mu.Unlock()
+						}
 					}
 				}
 			}
