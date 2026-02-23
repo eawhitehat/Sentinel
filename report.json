@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://www.asterbook.com",
+    "type": "Missing Header",
+    "severity": "Low",
+    "description": "Missing security header: X-Frame-Options"
+  },
+  {
+    "url": "https://www.asterbook.com",
+    "type": "Missing Header",
+    "severity": "Low",
+    "description": "Missing security header: X-Content-Type-Options"
+  },
+  {
+    "url": "https://www.asterbook.com",
+    "type": "Missing Header",
+    "severity": "Low",
+    "description": "Missing security header: Content-Security-Policy"
+  },
+  {
+    "url": "https://www.asterbook.com",
+    "type": "Info Leak",
+    "severity": "Info",
+    "description": "Server header exposed: cloudflare"
+  },
+  {
+    "url": "https://asterbook.com",
+    "type": "Missing Header",
+    "severity": "Low",
+    "description": "Missing security header: X-Frame-Options"
+  },
+  {
+    "url": "https://asterbook.com",
+    "type": "Missing Header",
+    "severity": "Low",
+    "description": "Missing security header: X-Content-Type-Options"
+  },
+  {
+    "url": "https://asterbook.com",
+    "type": "Missing Header",
+    "severity": "Low",
+    "description": "Missing security header: Content-Security-Policy"
+  },
+  {
+    "url": "https://asterbook.com",
+    "type": "Info Leak",
+    "severity": "Info",
+    "description": "Server header exposed: cloudflare"
+  }
+]
