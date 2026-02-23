@@ -1,0 +1,26 @@
+# Binary
+sentinel
+sentinel.exe
+dist/
+
+# Reports (keep examples, ignore generated)
+*.html
+!templates/*.html
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Go
+vendor/
+
+# Sensitive
+.env
+*.key
+*.pem

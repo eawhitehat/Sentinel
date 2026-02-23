@@ -1,0 +1,56 @@
+# Sentinel Configuration File
+# Copy this file and customize for your needs
+
+# Target domain to scan
+target: "example.com"
+
+# Output file path
+output: "report.json"
+
+# Number of concurrent workers (1-50)
+concurrency: 10
+
+# Enable full scan (includes sensitive file checks)
+full_scan: true
+
+# Rate limiting between requests (milliseconds)
+rate_limit_ms: 100
+
+# HTTP request timeout (seconds)
+timeout_s: 10
+
+# HTTP proxy (for Burp Suite, ZAP, etc.)
+# proxy: "http://127.0.0.1:8080"
+
+# Custom User-Agent
+user_agent: "Sentinel/2.0 Security Scanner"
+
+# Enable verbose/debug output
+verbose: false
+
+# Generate HTML report alongside JSON
+report_html: true
+
+# Reconnaissance settings
+recon:
+  # Query crt.sh for Certificate Transparency logs
+  crtsh: true
+  # DNS bruteforce with common subdomain wordlist
+  dns_bruteforce: true
+  # Only keep subdomains that resolve (recommended)
+  resolve_only: true
+
+# Scan modules
+scan:
+  # Check for missing security headers
+  headers: true
+  # Check for sensitive files (.env, .git, etc.)
+  sensitive_files: true
+  # Check TLS/SSL configuration
+  tls: true
+  # Check CORS misconfiguration
+  cors: true
+  # Check for dangerous HTTP methods
+  http_methods: true
+  # Check for server info leaks
+  server_info: true
